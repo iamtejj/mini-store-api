@@ -12,9 +12,22 @@
   },
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "migrate": "tsx --env-file=.env src/db/migrate.ts",
+    "migrate:test": "tsx --env-file=.env.test src/db/migrate.ts",
+    "test": "npm run migrate:test && node --env-file=.env.test --import tsx --test --test-reporter=spec --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
