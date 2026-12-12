@@ -19,7 +19,9 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "migrate": "tsx --env-file=.env src/db/migrate.ts",
     "migrate:test": "tsx --env-file=.env.test src/db/migrate.ts",
-    "test": "npm run migrate:test && node --env-file=.env.test --import tsx --test --test-reporter=spec --test-concurrency=1 \"test/**/*.test.ts\""
+    "test": "npm run migrate:test && node --env-file=.env.test --import tsx --test --test-reporter=spec --test-concurrency=1 \"test/**/*.test.ts\"",
+    "seed": "tsx --env-file=.env src/db/seed.ts",
+    "report": "tsx --env-file=.env src/report.ts"
   },
   "dependencies": {
     "pg": "^8.23.1"
