@@ -95,7 +95,8 @@ export async function getOrderDetail(orderId: number, db: Db = pool): Promise<Or
 // FAST: 1 query for all orders of a user, with their items.
 export async function listOrdersWithItems(userId: number, db: Db = pool): Promise<OrderDetail[]> {
   const { rows } = await db.query<OrderRow>(
-    `${ORDER_ROWS_SQL} WHERE o.user_id = $1 ORDER BY o.created_at DESC, o.id DESC, oi.id`,
+    `${ORDER_ROWS_SQL} WHERE o.user_id = $1 
+    ORDER BY o.created_at DESC, o.id DESC, oi.id`,
     [userId],
   );
   return foldRows(rows);
