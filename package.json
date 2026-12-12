@@ -21,12 +21,18 @@
     "migrate:test": "tsx --env-file=.env.test src/db/migrate.ts",
     "test": "npm run migrate:test && node --env-file=.env.test --import tsx --test --test-reporter=spec --test-concurrency=1 \"test/**/*.test.ts\"",
     "seed": "tsx --env-file=.env src/db/seed.ts",
-    "report": "tsx --env-file=.env src/report.ts"
+    "report": "tsx --env-file=.env src/report.ts",
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "start": "node dist/server.js"
   },
   "dependencies": {
-    "pg": "^8.23.1"
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
