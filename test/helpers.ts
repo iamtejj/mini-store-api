@@ -18,6 +18,7 @@ export async function resetData(): Promise<void> {
   await pool.query(
     "TRUNCATE order_items, orders, products, users RESTART IDENTITY CASCADE",
   );
+  await pool.query("TRUNCATE refresh_tokens, order_items, orders, products, users RESTART IDENTITY CASCADE");
 }
 
 export async function closeConnections(): Promise<void> {

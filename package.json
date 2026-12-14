@@ -23,7 +23,8 @@
     "seed": "tsx --env-file=.env src/db/seed.ts",
     "report": "tsx --env-file=.env src/report.ts",
     "dev": "tsx watch --env-file=.env src/server.ts",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "make-admin": "tsx --env-file=.env src/db/make-admin.ts"
   },
   "dependencies": {
     "express": "^5.3.0",

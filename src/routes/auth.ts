@@ -1,7 +1,7 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import { loginSchema, registerSchema } from "../schemas.js";
-import { login, register } from "../services/auth.js";
+import { loginSchema, refreshSchema, registerSchema } from "../schemas.js";
+import { login, logout, refresh, register } from "../services/auth.js";
 
 const router = Router();
 
@@ -13,6 +13,17 @@ router.post("/register", async (req: Request, res: Response) => {
 router.post("/login", async (req: Request, res: Response) => {
   const input = loginSchema.parse(req.body);
   res.json(await login(input));
+});
+
+router.post("/refresh", async (req: Request, res: Response) => {
+  const { refreshToken } = refreshSchema.parse(req.body);
+  res.json(await refresh(refreshToken));
+});
+
+router.post("/logout", async (req: Request, res: Response) => {
+  const { refreshToken } = refreshSchema.parse(req.body);
+  await logout(refreshToken);
+  res.status(204).end();
 });
 
 export default router;

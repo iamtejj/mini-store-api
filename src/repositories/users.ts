@@ -67,3 +67,12 @@ export async function findUserById(id: number, db: Db = pool): Promise<UserRow |
   );
   return rows[0] ? toUserRow(rows[0]) : null;
 }
+
+
+export async function listUsers(limit: number, db: Db = pool): Promise<UserRow[]> {
+  const { rows } = await db.query<DbUser>(
+    `SELECT id, email, name, role, password_hash, created_at FROM users ORDER BY id LIMIT $1`,
+    [limit],
+  );
+  return rows.map(toUserRow);
+}

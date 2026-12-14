@@ -37,3 +37,10 @@ export class DuplicateEmailError extends Error {
     super(`Email '${email}' already exists`);
   }
 }
+
+// 403: "I know who you are, and you are not allowed to do this."
+export class ForbiddenError extends AppError {
+  constructor(message = "You are not allowed to do this") {
+    super(403, "FORBIDDEN", message);
+  }
+}

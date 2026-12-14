@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { hashPassword, verifyPassword } from "../src/passwords.js";
 import { loginSchema, registerSchema } from "../src/schemas.js";
 import { signAccessToken, verifyAccessToken } from "../src/tokens.js";
+import { generateRefreshToken, hashRefreshToken, refreshTokenExpiry } from "../src/refresh-tokens.js";
 
 describe("passwords", () => {
   it("verifies the right password and rejects a wrong one", async () => {
@@ -72,5 +73,22 @@ describe("schemas", () => {
 
   it("login: accepts any non-empty password (we do not judge it, we check it)", () => {
     assert.doesNotThrow(() => loginSchema.parse({ email: "a@example.com", password: "x" }));
+  });
+});
+
+
+describe("refresh tokens", () => {
+  it("are random, and only the hash is meant to be stored", () => {
+    const a = generateRefreshToken();
+    const b = generateRefreshToken();
+    assert.notEqual(a.token, b.token);
+    assert.notEqual(a.token, a.hash);
+    assert.equal(a.hash, hashRefreshToken(a.token)); // same token -> same hash (needed for lookup)
+    assert.equal(a.hash.length, 64); // SHA-256 as hex
+  });
+
+  it("expire 7 days from now", () => {
+    const now = new Date("2026-01-01T00:00:00Z");
+    assert.equal(refreshTokenExpiry(now).toISOString(), "2026-01-08T00:00:00.000Z");
   });
 });

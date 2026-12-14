@@ -48,7 +48,7 @@ async function migrate(): Promise<void> {
   }
 }
 
-migrate()
+await migrate()
   .then(() => pool.end())
   .catch(async (err) => {
     console.error(err);
