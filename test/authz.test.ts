@@ -17,7 +17,7 @@ after(async () => {
 });
 
 async function send(method: string, path: string, body?: unknown, token?: string) {
-  const res = await fetch(`${baseUrl}${path}`, {
+  const res = await fetch(`${baseUrl}/v1${path}`, {
     method,
     headers: {
       "content-type": "application/json",

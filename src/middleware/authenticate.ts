@@ -19,3 +19,14 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
   req.user = await verifyAccessToken(header.slice("Bearer ".length));
   next();
 }
+
+// For public routes that behave differently for a logged-in user.
+// No header: carry on as an anonymous visitor.
+// A header that is present must be valid, otherwise 401 (a broken token is a bug the client should hear about).
+export async function optionalAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
+  if (!req.headers.authorization) {
+    next();
+    return;
+  }
+  await requireAuth(req, res, next);
+}

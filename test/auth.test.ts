@@ -19,7 +19,7 @@ after(async () => {
 
 // Small helper: send JSON, get back status and parsed body.
 async function send(method: string, path: string, body?: unknown, token?: string) {
-  const res = await fetch(`${baseUrl}${path}`, {
+  const res = await fetch(`${baseUrl}/v1${path}`, {
     method,
     headers: {
       "content-type": "application/json",
@@ -143,7 +143,7 @@ describe("GET /me (protected route)", () => {
 
 describe("errors", () => {
   it("400 for malformed JSON, 404 for an unknown route", async () => {
-    const res = await fetch(`${baseUrl}/auth/login`, {
+    const res = await fetch(`${baseUrl}/v1/auth/login`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{ not json",

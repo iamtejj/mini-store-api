@@ -44,3 +44,10 @@ export class ForbiddenError extends AppError {
     super(403, "FORBIDDEN", message);
   }
 }
+
+// Thrown by the repository when a product sku already exists (Postgres error 23505).
+export class DuplicateSkuError extends Error {
+  constructor(public sku: string) {
+    super(`SKU '${sku}' already exists`);
+  }
+}
