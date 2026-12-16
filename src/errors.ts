@@ -51,3 +51,10 @@ export class DuplicateSkuError extends Error {
     super(`SKU '${sku}' already exists`);
   }
 }
+
+// 422: the request is well-formed, but it breaks a business rule.
+export class UnprocessableError extends AppError {
+  constructor(code: string, message: string, details?: unknown) {
+    super(422, code, message, details);
+  }
+}

@@ -146,3 +146,53 @@ export async function listOrderSummaries(userId: number, db: Db = pool): Promise
     totalCents: Number(r.total_cents), // SUM of bigint comes back as a string
   }));
 }
+
+// ---------------------------------------------------------------------------
+// Writes used by checkout. They take a `db` so they can run inside a transaction.
+// ---------------------------------------------------------------------------
+export async function insertOrder(userId: number, totalCents: number, db: Db): Promise<number> {
+  const { rows } = await db.query<{ id: string }>(
+    "INSERT INTO orders (user_id, total_cents) VALUES ($1, $2) RETURNING id",
+    [userId, totalCents],
+  );
+  return Number(rows[0]!.id);
+}
+
+// The price is a SNAPSHOT: the product's price at this moment, copied into the item.
+export async function insertOrderItem(
+  item: { orderId: number; productId: number; quantity: number; unitPriceCents: number },
+  db: Db,
+): Promise<void> {
+  await db.query(
+    "INSERT INTO order_items (order_id, product_id, quantity, unit_price_cents) VALUES ($1, $2, $3, $4)",
+    [item.orderId, item.productId, item.quantity, item.unitPriceCents],
+  );
+}
+
+// FOR UPDATE on the order row: a second request that wants to cancel the same order waits here.
+export async function lockOrder(
+  orderId: number,
+  tx: Db,
+): Promise<{ id: number; userId: number; status: string } | null> {
+  const { rows } = await tx.query<{ id: string; user_id: string; status: string }>(
+    "SELECT id, user_id, status FROM orders WHERE id = $1 FOR UPDATE",
+    [orderId],
+  );
+  const r = rows[0];
+  return r ? { id: Number(r.id), userId: Number(r.user_id), status: r.status } : null;
+}
+
+export async function listItemsForRestock(
+  orderId: number,
+  tx: Db,
+): Promise<{ productId: number; quantity: number }[]> {
+  const { rows } = await tx.query<{ product_id: string; quantity: number }>(
+    "SELECT product_id, quantity FROM order_items WHERE order_id = $1 ORDER BY product_id",
+    [orderId],
+  );
+  return rows.map((r) => ({ productId: Number(r.product_id), quantity: r.quantity }));
+}
+
+export async function setOrderStatus(orderId: number, status: string, db: Db): Promise<void> {
+  await db.query("UPDATE orders SET status = $2 WHERE id = $1", [orderId, status]);
+}
