@@ -1,12 +1,20 @@
 // A tiny API client for tests: talks to the running test server under /v1.
 import { pool } from "../src/db.js";
 
-export async function send(baseUrl: string, method: string, path: string, body?: unknown, token?: string) {
+export async function send(
+  baseUrl: string,
+  method: string,
+  path: string,
+  body?: unknown,
+  token?: string,
+  extraHeaders?: Record<string, string>,
+) {
   const res = await fetch(`${baseUrl}/v1${path}`, {
     method,
     headers: {
       "content-type": "application/json",
       ...(token ? { authorization: `Bearer ${token}` } : {}),
+      ...(extraHeaders ?? {}),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
